@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AttendEase – Smart Attendance Tracking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f9ff;--soft:#eff4ff;--chip:#dce9ff;--ink:#001632;--body:#0b1c30;--muted:#44474e;--blue:#0051d5;--teal:#00a493;--red:#ba1a1a;--navy:#142b4a;--mint:#71f8e4;--line:rgba(220,233,255,.7);
+--sh:0 1px 1px rgba(0,0,0,.05);--sh2:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--ink);padding-top:64px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:700}
+a{text-decoration:none;color:inherit}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 24px;border-radius:8px;font:600 14px/20px Inter,sans-serif;border:0;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--blue);color:#fff;box-shadow:var(--sh2)}
+.btn-w{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;border-radius:999px;font-weight:600}
+.card{background:#fff;border-radius:16px;box-shadow:var(--sh)}
+.eyebrow{font:600 12px/16px Inter;letter-spacing:.6px;text-transform:uppercase;color:var(--blue);text-align:center}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:112px 24px;background:linear-gradient(#f8f9ff,#eff4ff 50%,#f8f9ff)}
+.hero:before,.hero:after{content:"";position:absolute;width:384px;height:384px;border-radius:50%;filter:blur(64px)}
+.hero:before{right:-160px;top:-160px;background:rgba(219,225,255,.4)}
+.hero:after{left:-160px;bottom:-30px;background:rgba(113,248,228,.3)}
+.hero-grid{position:relative;max-width:1232px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:4px;background:var(--chip);padding:6px 14px;border-radius:999px;font:600 12px/16px Inter;letter-spacing:.3px;color:var(--body);box-shadow:var(--sh);margin-bottom:16px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.18;letter-spacing:-1.1px;margin-bottom:16px}
+h1 span{color:var(--blue)}
+.lead{color:var(--muted);font-size:16px;line-height:26px;max-width:576px;margin-bottom:24px}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:32px}
+.trust{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:17px}
+.trust div{flex:1}
+.trust b{display:block;font:700 16px/24px "Plus Jakarta Sans"}
+.trust small{font-size:12px;color:var(--muted)}
+.vis{position:relative;background:#fff;border-radius:16px;padding:12px;box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)}
+.screen{aspect-ratio:576/314;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#142b4a,#0051d5);padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 2px 4px rgba(0,0,0,.05)}
+.screen .row{display:flex;gap:10px}
+.screen .tile{flex:1;height:44px;border-radius:8px;background:rgba(255,255,255,.14)}
+.screen .bars{flex:1;display:flex;align-items:flex-end;gap:8px;background:rgba(255,255,255,.08);border-radius:8px;padding:12px}
+.screen .bars i{flex:1;border-radius:4px 4px 0 0;background:var(--mint)}
+.screen .bars i.r{background:#ff8a80}
+.float{position:absolute;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);padding:10px 16px;border-radius:12px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
+.f1{left:-24px;top:-16px}.f2{right:-16px;bottom:-20px}
+.f1 .ic{width:36px;height:36px;border-radius:8px;background:#00312b;color:var(--mint);display:grid;place-items:center;font-size:15px}
+.float small{display:block;font:600 10px/14px Inter;color:var(--muted)}
+.float b{font:700 16px/24px "Plus Jakarta Sans"}
+.float em{font:600 11px/20px Inter;font-style:normal;color:var(--teal);background:rgba(113,248,228,.4);padding:2px 6px;border-radius:999px;margin-left:6px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--red);animation:ping 1.6s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 6px rgba(186,26,26,.2)}}
+.f2 small{color:var(--red)}.f2 span{font:500 12px/16px Inter;color:var(--body)}
+
+/* simulator */
+.sim-sec{background:var(--soft);padding:32px 24px}
+.sim{max-width:1232px;margin:0 auto;background:#fff;border-radius:16px;padding:32px;box-shadow:var(--sh2)}
+.sim-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:25px;margin-bottom:24px}
+.sim-head .pill{background:var(--chip);color:var(--blue);font-size:12px;padding:4px 12px;margin-bottom:4px}
+.sim-head h2{font-size:clamp(22px,3vw,28px);line-height:36px;padding-top:4px}
+.sim-head p{font-size:14px;color:var(--muted)}
+.code{display:flex;align-items:center;gap:8px;background:var(--navy);color:var(--mint);font:12px/16px "Liberation Mono",Menlo,monospace;letter-spacing:.3px;padding:8px 16px;border-radius:12px}
+.sim-grid{display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:center}
+.ctrl{background:var(--soft);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.ctrl h4{font:600 12px/16px Inter;letter-spacing:.6px;text-transform:uppercase}
+.ctrl label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px}
+.ctrl label b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--blue);height:16px;cursor:pointer}
+.ctrl p{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);padding-top:4px}
+.ctrl p svg{color:var(--blue)}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sc{border-radius:12px;padding:16px;min-height:172px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.sc .top{display:flex;justify-content:space-between;align-items:center}
+.sc .top small{font:600 10px/14px Inter;letter-spacing:.5px;text-transform:uppercase}
+.sc .top .pill{font-size:12px;line-height:16px;padding:2px 8px;gap:4px}
+.sc h3{font-size:16px;line-height:24px;padding-top:4px}
+.sc .sub{font-size:12px;color:var(--muted)}
+.sc .res{display:flex;justify-content:space-between;align-items:flex-end;padding-top:16px}
+.sc .res span{font-size:12px;color:var(--muted);display:block}
+.sc .res b{font:700 36px/44px "Plus Jakarta Sans"}
+.sc .ring{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px}
+.ok{background:var(--bg);box-shadow:var(--sh)}.ok .top small{color:var(--muted)}.ok .top .pill{background:var(--mint);color:#005048}.ok .res b{color:var(--blue)}.ok .ring{background:#dbe1ff;color:var(--blue)}
+.bad{background:rgba(255,218,214,.4);box-shadow:0 1px 2px rgba(0,0,0,.05)}.bad .top small{color:var(--red)}.bad .top .pill{background:var(--red);color:#fff}.bad .res b{color:var(--red)}.bad .ring{background:#ffdad6;color:var(--red)}
+
+/* sections */
+.sec{padding:112px 0}
+.head{max-width:768px;margin:0 auto 32px;text-align:center}
+.head h2{font-size:clamp(26px,4vw,36px);line-height:1.22;margin:6px 0}
+.head p{font-size:16px;line-height:24px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fc{padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.fc .t{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.fc .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:600 10px/14px Inter;padding:4px 12px;border-radius:999px}
+.fc h3{font-size:20px;line-height:28px;margin-bottom:8px}
+.fc p{font-size:14px;line-height:22.75px;color:var(--muted)}
+.mv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-radius:12px;background:var(--soft);font:500 12px/16px Inter;color:var(--body)}
+.mv i.d{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal);margin-right:4px}
+.mv small{font:600 10px/14px Inter}
+.mv.navy{background:var(--navy);color:var(--mint);justify-content:center;font:700 12px/16px "Liberation Mono",Menlo,monospace;text-align:center}
+.mv.red{background:rgba(255,218,214,.5);color:var(--red)}
+.how{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{padding:24px;min-height:287px}
+.num{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 16px "Plus Jakarta Sans";box-shadow:var(--sh2);margin-bottom:16px}
+.step .ic{width:48px;height:48px;border-radius:12px;background:var(--chip);color:var(--blue);display:grid;place-items:center;font-size:20px;margin-bottom:16px}
+.step h3{font-size:16px;line-height:24px;margin-bottom:4px}
+.step p{font-size:14px;line-height:22.75px;color:var(--muted)}
+.proof{padding:96px 0;display:flex;flex-direction:column;gap:32px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.metric{padding:24px;text-align:center}
+.metric b{display:block;font:700 36px/44px "Plus Jakarta Sans"}
+.metric strong{display:block;font-size:16px;line-height:24px}
+.metric small{font-size:12px;color:var(--muted)}
+.quote{position:relative;overflow:hidden;background:var(--navy);border-radius:16px;padding:32px clamp(24px,13vw,168px);box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1)}
+.quote:after{content:"";position:absolute;right:-64px;bottom:-64px;width:256px;height:256px;border-radius:50%;background:rgba(0,81,213,.2);filter:blur(40px)}
+.q-in{position:relative;z-index:1;display:flex;gap:24px;align-items:center;max-width:896px;margin:0 auto}
+.avatar{flex:none;width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#0051d5,#00a493);color:#fff;display:grid;place-items:center;font:700 28px "Plus Jakarta Sans";box-shadow:var(--sh2)}
+.stars{display:flex;gap:4px;color:#ffb800;font-size:12px;margin-bottom:4px}
+.stars svg{fill:currentColor;stroke:none}
+.quote blockquote{color:#fff;font:italic 500 16px/26px Inter;margin-bottom:4px}
+.quote b{display:block;color:#fff;font:700 16px/24px "Plus Jakarta Sans"}
+.quote small{color:#7d93b7;font-size:12px}
+.final{background:rgba(220,233,255,.4);border-radius:16px;padding:32px;text-align:center}
+.final h2{font-size:clamp(24px,4vw,36px);line-height:1.22;margin-bottom:4px}
+.final>p{max-width:672px;margin:0 auto;color:var(--muted);font-size:16px;line-height:24px}
+.final .cta{justify-content:center;padding-top:20px;margin-bottom:0}
+.lead-form{max-width:720px;margin:28px auto 0;background:#fff;border-radius:16px;padding:24px;box-shadow:var(--sh2);text-align:left}
+.lead-form h3{font-size:18px;margin-bottom:4px}
+.lead-form>p{font-size:13px;color:var(--muted);margin-bottom:16px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.fields label{display:block;font:600 12px/16px Inter;margin-bottom:4px}
+.fields input{width:100%;padding:10px 12px;border:1px solid var(--chip);border-radius:8px;font:14px Inter;background:var(--bg);outline:0}
+.fields input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,81,213,.15)}
+.lead-form .btn{width:100%}
+.lead-form .btn:disabled{opacity:.6;cursor:wait}
+#msg{margin-top:12px;font:600 13px/18px Inter;text-align:center;min-height:18px}
+#msg.ok{color:#00695c}#msg.err{color:var(--red)}
+
+@media(max-width:900px){
+.hero{padding:72px 24px}.hero-grid,.sim-grid,.feat,.steps,.metrics{grid-template-columns:1fr}
+.vis{margin:24px 8px 28px}.f1{left:-8px}.f2{right:-8px}
+.sec{padding:72px 0}.fields{grid-template-columns:1fr}.q-in{flex-direction:column;text-align:center}.stars{justify-content:center}
+.quote{padding:32px 24px}}
+@media(max-width:560px){.out{grid-template-columns:1fr}.sim{padding:20px}.trust b{font-size:15px}.code{font-size:11px;width:100%;overflow-x:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 010 7M22 20c0-3-2-5-4-5.5"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+<symbol id="pct" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+<symbol id="sparkle" viewBox="0 0 24 24"><path d="M5 3v4M3 5h4M19 17v4M17 19h4M12 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+</svg>
+
+<!-- SECTION 1: HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="badge"><i></i>✨ EdTech 3.0 Platform for Colleges &amp; Universities</div>
+      <h1>Smart Attendance Tracking. <span>Better Academic Performance.</span></h1>
+      <p class="lead">Manage student attendance effortlessly with AttendEase. Track daily attendance, calculate attendance percentages automatically, and identify students below the required attendance threshold — all in one simple and intelligent platform.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#audit">Get Started <svg class="i" style="font-size:12px"><use href="#arrow"/></svg></a>
+        <a class="btn btn-w" href="#features"><svg class="i" style="font-size:15px"><use href="#play"/></svg> Explore Features</a>
+      </div>
+      <div class="trust">
+        <div><b style="color:var(--ink)">450+</b><small>Institutions</small></div>
+        <div><b style="color:var(--teal)">99.4%</b><small>Precision Rate</small></div>
+        <div><b style="color:var(--blue)">1.2M+</b><small>Records Logged</small></div>
+      </div>
+    </div>
+    <div class="vis">
+      <div class="screen" role="img" aria-label="AttendEase dashboard preview">
+        <div class="row"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div>
+        <div class="bars"><i style="height:70%"></i><i style="height:82%"></i><i style="height:60%"></i><i style="height:90%"></i><i class="r" style="height:38%"></i><i style="height:76%"></i><i style="height:85%"></i><i class="r" style="height:44%"></i></div>
+      </div>
+      <div class="float f1">
+        <div class="ic"><svg class="i"><use href="#trend"/></svg></div>
+        <div><small>Automated Attendance</small><div style="display:flex;align-items:center"><b>84.6%</b><em>+4.2%</em></div></div>
+      </div>
+      <div class="float f2">
+        <div class="dot"></div>
+        <div><small>Threshold Alert</small><span>14 Students below 75%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: SIMULATOR -->
+<section class="sim-sec">
+  <div class="sim">
+    <div class="sim-head">
+      <div>
+        <span class="pill">Real-Time Metric Engine</span>
+        <h2>Live Institutional Formula Sandbox</h2>
+        <p>Automatic real-time percentage determination with instant exam eligibility enforcement.</p>
+      </div>
+      <div class="code"><svg class="i" style="font-size:12px"><use href="#calc"/></svg>Percentage = (Attended / Conducted) × 100</div>
+    </div>
+    <div class="sim-grid">
+      <div class="ctrl">
+        <h4>Try the simulator</h4>
+        <div><label for="conducted">Total Lectures Conducted: <b id="cVal">48</b></label><input id="conducted" type="range" min="1" max="100" value="48"></div>
+        <div><label for="attended">Classes Attended by Student: <b id="aVal">36</b></label><input id="attended" type="range" min="0" max="48" value="36"></div>
+        <p><svg class="i" style="font-size:12px"><use href="#info"/></svg>Regulatory default cutoff threshold: <b>&nbsp;75.0%</b></p>
+      </div>
+      <div class="out">
+        <div class="sc ok" id="live">
+          <div>
+            <div class="top"><small>Active Calculation</small><span class="pill" id="badge">Eligible</span></div>
+            <h3>Simulated Record</h3>
+            <div class="sub" id="rec">36 / 48 Lectures</div>
+          </div>
+          <div class="res"><div><span>Calculated Result</span><b id="pct">75.0%</b></div><div class="ring"><svg class="i"><use id="ringIcon" href="#check"/></svg></div></div>
+        </div>
+        <div class="sc bad">
+          <div>
+            <div class="top"><small>Warning Threshold</small><span class="pill"><svg class="i" style="font-size:11px"><use href="#alert"/></svg>Shortage Alert</span></div>
+            <h3>Jordan Lee</h3>
+            <div class="sub">28 / 48 Lectures (CS-302)</div>
+          </div>
+          <div class="res"><div><span>Calculated Result</span><b id="jordan">58.3%</b></div><div class="ring"><svg class="i"><use href="#ban"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: FEATURES -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Institutional grade features</div><h2>Everything You Need to Manage Attendance</h2><p>Powerful tools built specifically for professors, department chairs, and academic administrators.</p></div>
+    <div class="feat">
+      <article class="card fc">
+        <div><div class="t"><div class="ic" style="background:#dbe1ff;color:var(--blue)"><svg class="i"><use href="#clip"/></svg></div><div class="tags"><span class="tag" style="background:rgba(180,197,255,.4);color:#003ea8">1-Click Bulk Attendance &amp; QR Check-In</span></div></div>
+        <h3>Student Attendance Tracking</h3><p>Mark students as Present, Absent, or Late in seconds. Maintain immutable daily attendance records organized by classes, semesters, and subjects. Instantly view individual student attendance history and audit logs.</p></div>
+        <div class="mv"><span><i class="d"></i>Dynamic Hall BLE &amp; QR Active</span><small style="color:var(--blue)">Auto-Synced</small></div>
+      </article>
+      <article class="card fc">
+        <div><div class="t"><div class="ic" style="background:var(--chip);color:var(--blue)"><svg class="i"><use href="#pct"/></svg></div><div class="tags"><span class="tag" style="background:var(--chip);color:var(--body)">Instant Auto-Computation</span></div></div>
+        <h3>Automatic Attendance Calculation</h3><p>Automatically calculate each student's attendance percentage in real-time. Displays total classes conducted, classes attended, and classes missed. Automatically updates across all rosters whenever new attendance is recorded.</p></div>
+        <div class="mv navy">Attendance % = (Attended / Conducted) × 100</div>
+      </article>
+      <article class="card fc">
+        <div><div class="t"><div class="ic" style="background:#ffdad6;color:var(--red)"><svg class="i"><use href="#lock"/></svg></div><div class="tags"><span class="tag" style="background:#ffdad6;color:var(--red)">75% Minimum Threshold</span><span class="tag" style="background:var(--chip);color:var(--ink)">Dean Notification</span></div></div>
+        <h3>Attendance Threshold Monitoring</h3><p>Set customizable institutional minimum attendance requirements (default: 75%). Automatically identify students below the required threshold. Highlight low-attendance students with high-visibility red warning indicators. Clearly separate eligible from shortage-of-attendance students for exam permit issuance.</p></div>
+        <div class="mv red"><span style="display:flex;align-items:center;gap:4px"><svg class="i" style="font-size:12px"><use href="#lock"/></svg>Exam Hall Ticket Lock Triggered</span><small style="font-weight:700">Auto-Flagged</small></div>
+      </article>
+      <article class="card fc">
+        <div><div class="t"><div class="ic" style="background:#00312b;color:var(--mint)"><svg class="i"><use href="#chart"/></svg></div><div class="tags"><span class="tag" style="background:rgba(113,248,228,.4);color:var(--teal)">Automated Weekly Dean Digest</span></div></div>
+        <h3>Reports &amp; Analytics</h3><p>Generate individual student attendance reports with exportable PDF/Excel. View class-wise comparative attendance statistics. Display attendance percentages through interactive charts. Identify attendance trends, spot chronic absenteeism, and prevent student dropouts.</p></div>
+        <div class="mv"><span style="display:flex;align-items:center;gap:8px"><svg class="i" style="font-size:10px;color:var(--blue)"><use href="#doc"/></svg>Export Formats: PDF, XLSX, SIS API</span><small style="color:var(--teal)">Ready</small></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: HOW IT WORKS -->
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="head" style="max-width:672px"><div class="eyebrow">Seamless implementation</div><h2>How It Works</h2><p>Three simple steps to transform your institution's attendance workflow.</p></div>
+    <div class="steps">
+      <div class="card step"><div class="num">1</div><div class="ic"><svg class="i"><use href="#users"/></svg></div><h3>Add Students</h3><p>Register students effortlessly by entering their name, roll number, department, and class details or upload via CSV/LMS sync with Canvas, Blackboard, or Moodle.</p></div>
+      <div class="card step"><div class="num">2</div><div class="ic"><svg class="i"><use href="#clip"/></svg></div><h3>Mark Attendance</h3><p>Quick multi-mode check-in via faculty web dashboard, faculty mobile app, or student biometric and dynamic rotating QR verification right inside lecture halls.</p></div>
+      <div class="card step"><div class="num">3</div><div class="ic"><svg class="i"><use href="#trend"/></svg></div><h3>Monitor &amp; Act</h3><p>Automated percentage computations, instant warning alerts sent to students below 75%, and 1-click exam eligibility lists generated for administrators.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: SOCIAL PROOF, TESTIMONIAL, CTA -->
+<section class="wrap proof">
+  <div class="metrics">
+    <div class="card metric"><b style="color:var(--blue)">98%</b><strong>Reduction in Logging Time</strong><small>Freeing up over 14 minutes per lecture period.</small></div>
+    <div class="card metric"><b style="color:var(--teal)">4.9 / 5</b><strong>Faculty Satisfaction Score</strong><small>Rated across 2,400+ department professors.</small></div>
+    <div class="card metric"><b>Zero</b><strong>Calculation Errors</strong><small>Strict automated SIS gradebook reconciliation.</small></div>
+  </div>
+  <div class="quote"><div class="q-in">
+    <div class="avatar" aria-hidden="true">EV</div>
+    <div>
+      <div class="stars"><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg><svg class="i"><use href="#star"/></svg></div>
+      <blockquote>"AttendEase has completely transformed our mid-term eligibility audits. Previously, auditing 12,000 students across 6 faculties took 3 weeks of manual roll-call verification. Now, the 75% threshold filter generates final hall-ticket lists in seconds with zero disputes."</blockquote>
+      <b>Dr. Evelyn Vance</b><small>Dean of Academic Affairs, St. Jude Metropolitan University</small>
+    </div>
+  </div></div>
+
+  <div class="final" id="audit">
+    <h2>Ready to Modernize Your Campus Attendance?</h2>
+    <p>Join over 450+ colleges streamlining their academic records today. Seamless setup in less than 48 hours.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Get a Free Audit for ₹1</a>
+      <a class="btn btn-w" href="#audit-form">Schedule Institutional Demo</a>
+    </div>
+    <form class="lead-form" id="audit-form" novalidate>
+      <h3>Share your details</h3>
+      <p>Leave your name, email and phone number and we'll get in touch.</p>
+      <div class="fields">
+        <div><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@college.edu" required></div>
+        <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></div>
+      </div>
+      <button class="btn btn-p" type="submit" id="submitBtn">Submit Details</button>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJuPiCkxAFLdvms8kL90sDtKAiz-BUlVTeFD3PXwsE4os49t82j_jYxAoHGMXRE-nogw/exec";
+const $ = (id) => document.getElementById(id);
+const THRESHOLD = 75;
+const pctOf = (a, c) => (c > 0 ? Math.round((a / c) * 1000) / 10 : 0);
+
+/* Formula sandbox */
+const conducted = $("conducted"), attended = $("attended");
+function updateSim() {
+  const c = +conducted.value;
+  attended.max = c;
+  if (+attended.value > c) attended.value = c;
+  const a = +attended.value, p = pctOf(a, c), eligible = p >= THRESHOLD;
+  $("cVal").textContent = c; $("aVal").textContent = a;
+  $("rec").textContent = a + " / " + c + " Lectures";
+  $("pct").textContent = p.toFixed(1) + "%";
+  $("badge").textContent = eligible ? "Eligible" : "Shortage Alert";
+  $("live").className = "sc " + (eligible ? "ok" : "bad");
+  $("ringIcon").setAttribute("href", eligible ? "#check" : "#ban");
+}
+conducted.addEventListener("input", updateSim);
+attended.addEventListener("input", updateSim);
+$("jordan").textContent = pctOf(28, 48).toFixed(1) + "%";
+updateSim();
+
+/* Lead form -> Google Sheets (GET + no-cors so it works from file://) */
+const form = $("audit-form"), msg = $("msg"), btn = $("submitBtn");
+function showMsg(text, type) { msg.textContent = text; msg.className = type; }
+function showSuccess() {
+  showMsg("Thank you! Your details have been submitted.", "ok");
+  form.reset(); btn.disabled = false; btn.textContent = "Submit Details";
+}
+function showError() {
+  showMsg("Something went wrong. Please check your connection and try again.", "err");
+  btn.disabled = false; btn.textContent = "Submit Details";
+}
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const name = $("name").value.trim(), email = $("email").value.trim(), phone = $("phone").value.trim();
+  if (!name) return showMsg("Please enter your name.", "err");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showMsg("Please enter a valid email address.", "err");
+  if (!/^\+?[\d\s()-]{7,15}$/.test(phone)) return showMsg("Please enter a valid phone number.", "err");
+  showMsg("", ""); btn.disabled = true; btn.textContent = "Submitting...";
+  const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+  fetch(url, { method: "GET", mode: "no-cors" }).then(() => showSuccess()).catch(() => showError());
+});
+</script>
+</body>
+</html>
